@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://bubdpkp67cf3b"]
+
+[ext_resource type="Script" uid="uid://du4n8pknxq6or" path="res://crate.gd" id="1_nlg73"]
+[ext_resource type="Script" uid="uid://43shwlm27j3p" path="res://mainfactory.gd" id="1_ti5kp"]
+[ext_resource type="Script" uid="uid://bj0vx67n0um06" path="res://sell.gd" id="2_modlo"]
+[ext_resource type="Texture2D" uid="uid://csi5oe3ssh2tc" path="res://crate.webp" id="2_ti5kp"]
+[ext_resource type="PackedScene" uid="uid://buikbw5jqmgih" path="res://hud.tscn" id="4_4xlt6"]
+[ext_resource type="Script" uid="uid://cdu5svjx0d8dt" path="res://hud.gd" id="5_pkpv6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nmbfl"]
+size = Vector2(400, 400)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bkp3o"]
+distance = 40.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_nlg73"]
+bounce = 0.03
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bkp3o"]
+size = Vector2(80, 80)
+
+[node name="mainfactory" type="Node2D" unique_id=511580764]
+script = ExtResource("1_ti5kp")
+
+[node name="crates" type="Node2D" parent="." unique_id=1311700589]
+
+[node name="sell" type="Area2D" parent="." unique_id=180764555]
+position = Vector2(1069, 501)
+script = ExtResource("2_modlo")
+
+[node name="hitbox" type="CollisionShape2D" parent="sell" unique_id=806886791]
+shape = SubResource("RectangleShape2D_nmbfl")
+
+[node name="Sprite2D" type="Sprite2D" parent="sell" unique_id=1696190211]
+modulate = Color(0, 1, 0, 1)
+texture = ExtResource("2_ti5kp")
+region_enabled = true
+region_rect = Rect2(0, 0, 400, 400)
+
+[node name="ground" type="StaticBody2D" parent="." unique_id=747788838]
+position = Vector2(574, 606)
+
+[node name="hitbox" type="CollisionShape2D" parent="ground" unique_id=260607784]
+shape = SubResource("WorldBoundaryShape2D_bkp3o")
+
+[node name="sprite" type="Sprite2D" parent="ground" unique_id=911792060]
+modulate = Color(0.28485027, 0.28485027, 0.28485027, 1)
+scale = Vector2(2.6466224, 0.19387041)
+texture = ExtResource("2_ti5kp")
+
+[node name="crate" type="RigidBody2D" parent="." unique_id=563738816 groups=["crate"]]
+process_mode = 4
+visible = false
+position = Vector2(206, 148)
+input_pickable = true
+physics_material_override = SubResource("PhysicsMaterial_nlg73")
+can_sleep = false
+angular_damp = 10.0
+script = ExtResource("1_nlg73")
+
+[node name="hitbox" type="CollisionShape2D" parent="crate" unique_id=255221483]
+shape = SubResource("RectangleShape2D_bkp3o")
+
+[node name="sprite" type="Sprite2D" parent="crate" unique_id=1869315238]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_ti5kp")
+region_enabled = true
+region_rect = Rect2(30, 0, 400, 400)
+
+[node name="HUD" parent="." unique_id=1533107914 instance=ExtResource("4_4xlt6")]
+script = ExtResource("5_pkpv6")
+
+[node name="Timer" type="Timer" parent="." unique_id=115311345]
+autostart = true
