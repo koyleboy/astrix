@@ -1,6 +1,10 @@
 extends Node2D
 
-@export var money: int = 0
+@export var money: int = 0:
+	set(value):
+		if money != value:
+			money = value
+			money_change.emit(value)
 @onready var crate = $crate
 @onready var crateHolder = $crates
 @onready var timer = $Timer
@@ -17,7 +21,6 @@ func spawn_crate():
 
 func onsell(amt):
 	money += amt
-	money_change.emit(money)
 
 func _ready():
 	timer.timeout.connect(spawn_crate)

@@ -46,7 +46,7 @@ position = Vector2(1038, 466)
 script = ExtResource("2_modlo")
 
 [node name="hitbox" type="CollisionShape2D" parent="sell" unique_id=806886791]
-position = Vector2(56.50003, 55.5)
+position = Vector2(56.5, 55.5)
 shape = SubResource("RectangleShape2D_nmbfl")
 
 [node name="sprite" type="Sprite2D" parent="sell" unique_id=1696190211]
@@ -57,7 +57,7 @@ region_rect = Rect2(0, 0, 400, 400)
 
 [node name="conveyor" type="StaticBody2D" parent="." unique_id=1243314928 groups=["conveyor"]]
 position = Vector2(440, 457)
-constant_linear_velocity = Vector2(200, 0)
+constant_linear_velocity = Vector2(1000, 0)
 script = ExtResource("4_modlo")
 
 [node name="hitbox" type="CollisionShape2D" parent="conveyor" unique_id=1568116077]

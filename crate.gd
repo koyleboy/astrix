@@ -17,7 +17,8 @@ const level_colors = [
 ]
 
 func on_tree_exit():
-	rope.visible = false
+	if selected:
+		rope.visible = false
 
 func hadproduct(a: Vector2, b: Vector2) -> Vector2:
 	return Vector2(a.x * b.x, a.y * b.y)

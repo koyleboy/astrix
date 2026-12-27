@@ -5,19 +5,22 @@ extends Control
 @onready var open_button = $"open tablet"
 @onready var tablet = $tablet
 @onready var blur = $blur
+@onready var animation = $"tablet animation"
 
 func on_money_change(money):
 	money_text.text = "Money: %d" % money
 
 func open_tablet():
-	tablet.visible = true
-	blur.visible = true
+	if tablet.position.y == -600:
+		animation.current_animation = &"open_tablet"
 
 func close_tablet():
-	tablet.visible = false
-	blur.visible = false
+	if tablet.position.y == 74:
+		animation.current_animation = &"close_tablet"
 
 func _ready():
+	tablet.position = Vector2(176, -600)
+	blur.visible = true
 	mainfactory.money_change.connect(on_money_change)
 	open_button.button_down.connect(open_tablet)
 

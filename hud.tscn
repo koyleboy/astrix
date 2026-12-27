@@ -1,12 +1,99 @@
 [gd_scene format=3 uid="uid://buikbw5jqmgih"]
 
 [ext_resource type="Shader" uid="uid://dvy08aii2efgb" path="res://blur.gdshader" id="1_37p78"]
+[ext_resource type="Script" uid="uid://cqx1jyyieuwy4" path="res://bank.gd" id="2_8sq4i"]
+[ext_resource type="Script" uid="uid://c2fehhhxsra5i" path="res://loan.gd" id="3_640wx"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l4wpc"]
 shader = ExtResource("1_37p78")
-shader_parameter/blur = 2.0
+shader_parameter/blur = 0.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bkp3o"]
+
+[sub_resource type="Animation" id="Animation_64ctp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("blur:material:shader_parameter/blur")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("tablet:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-600, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_8sq4i"]
+resource_name = "close_tablet"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("blur:material:shader_parameter/blur")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [2.000000095, 0.0]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("tablet:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(74, -0.09649633, -23.06262, 1, 239, -600, -0.16666667, 112.333336, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+
+[sub_resource type="Animation" id="Animation_37p78"]
+resource_name = "open_tablet"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("blur:material:shader_parameter/blur")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 2.0]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("tablet:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(-600, 0, 0, 0, 0, 74, -0.5, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_64ctp"]
+_data = {
+&"RESET": SubResource("Animation_64ctp"),
+&"close_tablet": SubResource("Animation_8sq4i"),
+&"open_tablet": SubResource("Animation_37p78")
+}
 
 [node name="HUD" type="Control" unique_id=1533107914]
 layout_mode = 3
@@ -26,6 +113,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 
 [node name="money" type="Label" parent="." unique_id=358275017]
 layout_mode = 0
@@ -44,15 +132,15 @@ theme_override_font_sizes/font_size = 32
 text = "open tablet"
 
 [node name="tablet" type="TabContainer" parent="." unique_id=1922552523]
-visible = false
 layout_mode = 0
 offset_left = 176.0
-offset_top = 74.0
+offset_top = -600.0
 offset_right = 976.0
-offset_bottom = 574.0
-current_tab = 0
+offset_bottom = -100.0
+current_tab = 2
 
 [node name="home" type="Control" parent="tablet" unique_id=1278540199]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -62,30 +150,144 @@ layout_mode = 2
 metadata/_tab_index = 1
 
 [node name="bank" type="Control" parent="tablet" unique_id=347300318]
-visible = false
 layout_mode = 2
+script = ExtResource("2_8sq4i")
 metadata/_tab_index = 2
 
-[node name="loans" type="ScrollContainer" parent="tablet/bank" unique_id=695550544]
-layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 300.0
-grow_vertical = 2
-
-[node name="list" type="VBoxContainer" parent="tablet/bank/loans" unique_id=1947588711]
-layout_mode = 2
-
 [node name="ask for money" type="PanelContainer" parent="tablet/bank" unique_id=1193545692]
-layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -500.0
+layout_mode = 0
+offset_left = 299.99997
+offset_right = 800.0
+offset_bottom = 469.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_bkp3o")
+
+[node name="Control" type="Control" parent="tablet/bank/ask for money" unique_id=2110484154]
+layout_mode = 2
+
+[node name="input" type="LineEdit" parent="tablet/bank/ask for money/Control" unique_id=1872362424]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.21167
+offset_top = 189.93188
+offset_right = 149.37364
+offset_bottom = 220.93188
+grow_horizontal = 2
+placeholder_text = "loan amount"
+alignment = 1
+max_length = 100
+context_menu_enabled = false
+emoji_menu_enabled = false
+clear_button_enabled = true
+
+[node name="ask" type="Button" parent="tablet/bank/ask for money/Control" unique_id=1489890239]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -58.54323
+offset_top = 17.54248
+offset_right = 58.377823
+offset_bottom = 57.43219
+grow_horizontal = 2
+grow_vertical = 2
+text = "ask for loan"
+
+[node name="amount left" type="Label" parent="tablet/bank/ask for money/Control" unique_id=267366975]
+custom_maximum_size = Vector2(457, -1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -228.57523
+offset_top = 34.097717
+offset_right = 228.42476
+offset_bottom = 62.09772
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 20
+text = "you currently only have ONE loan left available."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="warning" type="Label" parent="tablet/bank/ask for money/Control" unique_id=623954064]
+custom_maximum_size = Vector2(457, -1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -229.38268
+offset_top = 400.0968
+offset_right = 227.61732
+offset_bottom = 459.0968
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 20
+text = "loans that are not paid by the time they're due are owed twice the price"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="VSeparator" type="VSeparator" parent="tablet/bank/ask for money/Control" unique_id=803650273]
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 469.0
+
+[node name="loans" type="ScrollContainer" parent="tablet/bank" unique_id=1977416025]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 469.0
+
+[node name="container" type="VBoxContainer" parent="tablet/bank/loans" unique_id=1871472877]
+layout_mode = 2
+
+[node name="asset" type="Panel" parent="tablet/bank/loans/container" unique_id=216010012]
+process_mode = 4
+visible = false
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+script = ExtResource("3_640wx")
+
+[node name="label" type="Label" parent="tablet/bank/loans/container/asset" unique_id=500316404]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 21
+text = "loan of 100,000,000,000,000"
+
+[node name="time left" type="Label" parent="tablet/bank/loans/container/asset" unique_id=223500538]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 35.0
+offset_right = -60.0
+offset_bottom = 35.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 21
+text = "time left: 1:00:00"
+
+[node name="pay" type="Button" parent="tablet/bank/loans/container/asset" unique_id=1637554029]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -35.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "pay
+"
+
+[node name="Timer" type="Timer" parent="tablet/bank/loans/container/asset" unique_id=2138301145]
+one_shot = true
+ignore_time_scale = true
 
 [node name="messages" type="Control" parent="tablet" unique_id=888935177]
 visible = false
@@ -101,3 +303,7 @@ metadata/_tab_index = 4
 visible = false
 layout_mode = 2
 metadata/_tab_index = 5
+
+[node name="tablet animation" type="AnimationPlayer" parent="." unique_id=1417880738]
+libraries/ = SubResource("AnimationLibrary_64ctp")
+speed_scale = 2.0
