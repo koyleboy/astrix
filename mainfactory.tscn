@@ -5,10 +5,24 @@
 [ext_resource type="Script" uid="uid://bj0vx67n0um06" path="res://sell.gd" id="2_modlo"]
 [ext_resource type="Texture2D" uid="uid://csi5oe3ssh2tc" path="res://crate.webp" id="2_ti5kp"]
 [ext_resource type="PackedScene" uid="uid://buikbw5jqmgih" path="res://hud.tscn" id="4_4xlt6"]
-[ext_resource type="Script" uid="uid://cdu5svjx0d8dt" path="res://hud.gd" id="5_pkpv6"]
+[ext_resource type="Script" uid="uid://dihlqq3x48wyd" path="res://conveyor.gd" id="4_modlo"]
+[ext_resource type="Script" uid="uid://cg847ee73mhwf" path="res://upgrade.gd" id="5_cg275"]
+[ext_resource type="Script" uid="uid://cdu5svjx0d8dt" path="res://hud.gd" id="7_t0afi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nmbfl"]
-size = Vector2(400, 400)
+size = Vector2(287, 289)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12od0"]
+size = Vector2(740, 68)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pkpv6"]
+load_path = "res://.godot/imported/crate.webp-59eceee281e0cc30dbadc5cec63f7698.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t0afi"]
+size = Vector2(46, 136)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cg275"]
+load_path = "res://.godot/imported/crate.webp-59eceee281e0cc30dbadc5cec63f7698.ctex"
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bkp3o"]
 distance = 40.0
@@ -22,23 +36,57 @@ size = Vector2(80, 80)
 [node name="mainfactory" type="Node2D" unique_id=511580764]
 script = ExtResource("1_ti5kp")
 
+[node name="Timer" type="Timer" parent="." unique_id=115311345]
+autostart = true
+
 [node name="crates" type="Node2D" parent="." unique_id=1311700589]
 
 [node name="sell" type="Area2D" parent="." unique_id=180764555]
-position = Vector2(1069, 501)
+position = Vector2(1038, 466)
 script = ExtResource("2_modlo")
 
 [node name="hitbox" type="CollisionShape2D" parent="sell" unique_id=806886791]
+position = Vector2(56.50003, 55.5)
 shape = SubResource("RectangleShape2D_nmbfl")
 
-[node name="Sprite2D" type="Sprite2D" parent="sell" unique_id=1696190211]
+[node name="sprite" type="Sprite2D" parent="sell" unique_id=1696190211]
 modulate = Color(0, 1, 0, 1)
 texture = ExtResource("2_ti5kp")
 region_enabled = true
 region_rect = Rect2(0, 0, 400, 400)
 
+[node name="conveyor" type="StaticBody2D" parent="." unique_id=1243314928 groups=["conveyor"]]
+position = Vector2(440, 457)
+constant_linear_velocity = Vector2(200, 0)
+script = ExtResource("4_modlo")
+
+[node name="hitbox" type="CollisionShape2D" parent="conveyor" unique_id=1568116077]
+shape = SubResource("RectangleShape2D_12od0")
+
+[node name="sprite" type="Sprite2D" parent="conveyor" unique_id=1546301755]
+modulate = Color(0.28485027, 0.28485027, 0.28485027, 1)
+texture_repeat = 2
+scale = Vector2(1.48, 0.16000247)
+texture = SubResource("CompressedTexture2D_pkpv6")
+region_enabled = true
+region_rect = Rect2(0, 0, 500, 400)
+
+[node name="upgrade" type="Area2D" parent="." unique_id=809266621]
+position = Vector2(591, 437)
+script = ExtResource("5_cg275")
+
+[node name="hitbox" type="CollisionShape2D" parent="upgrade" unique_id=1642088230]
+position = Vector2(16, -74)
+shape = SubResource("RectangleShape2D_t0afi")
+
+[node name="sprite" type="Sprite2D" parent="upgrade" unique_id=1679486524]
+modulate = Color(0.9189378, 0.8407681, 0, 1)
+texture = SubResource("CompressedTexture2D_cg275")
+region_enabled = true
+region_rect = Rect2(200, 0, 200, 400)
+
 [node name="ground" type="StaticBody2D" parent="." unique_id=747788838]
-position = Vector2(574, 606)
+position = Vector2(575, 621)
 
 [node name="hitbox" type="CollisionShape2D" parent="ground" unique_id=260607784]
 shape = SubResource("WorldBoundaryShape2D_bkp3o")
@@ -51,10 +99,11 @@ texture = ExtResource("2_ti5kp")
 [node name="crate" type="RigidBody2D" parent="." unique_id=563738816 groups=["crate"]]
 process_mode = 4
 visible = false
-position = Vector2(206, 148)
+position = Vector2(238, 156)
 input_pickable = true
 physics_material_override = SubResource("PhysicsMaterial_nlg73")
 can_sleep = false
+max_contacts_reported = 4
 angular_damp = 10.0
 script = ExtResource("1_nlg73")
 
@@ -67,8 +116,13 @@ texture = ExtResource("2_ti5kp")
 region_enabled = true
 region_rect = Rect2(30, 0, 400, 400)
 
-[node name="HUD" parent="." unique_id=1533107914 instance=ExtResource("4_4xlt6")]
-script = ExtResource("5_pkpv6")
+[node name="rope" type="Line2D" parent="." unique_id=1353023524]
+points = PackedVector2Array(0, 0, 0, 0)
+default_color = Color(0.3712978, 0.22645897, 0.1429531, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
 
-[node name="Timer" type="Timer" parent="." unique_id=115311345]
-autostart = true
+[node name="HUD" parent="." unique_id=1533107914 instance=ExtResource("4_4xlt6")]
+top_level = true
+script = ExtResource("7_t0afi")

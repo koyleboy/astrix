@@ -1,7 +1,26 @@
 [gd_scene format=3 uid="uid://buikbw5jqmgih"]
 
+[ext_resource type="Shader" uid="uid://dvy08aii2efgb" path="res://blur.gdshader" id="1_37p78"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l4wpc"]
+shader = ExtResource("1_37p78")
+shader_parameter/blur = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bkp3o"]
+
 [node name="HUD" type="Control" unique_id=1533107914]
 layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.0022061262
+
+[node name="blur" type="ColorRect" parent="." unique_id=1235749770]
+visible = false
+material = SubResource("ShaderMaterial_l4wpc")
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -14,3 +33,71 @@ offset_right = 40.0
 offset_bottom = 23.0
 theme_override_font_sizes/font_size = 50
 text = "Money: 0"
+
+[node name="open tablet" type="Button" parent="." unique_id=633634504]
+layout_mode = 0
+offset_left = 941.0
+offset_top = 12.0
+offset_right = 1126.0
+offset_bottom = 65.0
+theme_override_font_sizes/font_size = 32
+text = "open tablet"
+
+[node name="tablet" type="TabContainer" parent="." unique_id=1922552523]
+visible = false
+layout_mode = 0
+offset_left = 176.0
+offset_top = 74.0
+offset_right = 976.0
+offset_bottom = 574.0
+current_tab = 0
+
+[node name="home" type="Control" parent="tablet" unique_id=1278540199]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="shop" type="Control" parent="tablet" unique_id=1533800428]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="bank" type="Control" parent="tablet" unique_id=347300318]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="loans" type="ScrollContainer" parent="tablet/bank" unique_id=695550544]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 300.0
+grow_vertical = 2
+
+[node name="list" type="VBoxContainer" parent="tablet/bank/loans" unique_id=1947588711]
+layout_mode = 2
+
+[node name="ask for money" type="PanelContainer" parent="tablet/bank" unique_id=1193545692]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -500.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_bkp3o")
+
+[node name="messages" type="Control" parent="tablet" unique_id=888935177]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="settings" type="Control" parent="tablet" unique_id=684236186]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4
+
+[node name="stats" type="Control" parent="tablet" unique_id=1462947555]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 5

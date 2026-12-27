@@ -12,11 +12,11 @@ func spawn_crate():
 	crateHolder.add_child(clone)
 	clone.visible = true
 	clone.process_mode = Node.PROCESS_MODE_INHERIT 
-	clone.apply_central_impulse(Vector2(randf_range(-100, 300), randf_range(-200, -500)))
+	clone.apply_central_impulse(Vector2(randf_range(-100, 200), randf_range(-200, -500)))
 	clone.sell_event.connect(onsell)
 
-func onsell():
-	money += 1
+func onsell(amt):
+	money += amt
 	money_change.emit(money)
 
 func _ready():
