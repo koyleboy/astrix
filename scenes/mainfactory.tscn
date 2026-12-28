@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://bubdpkp67cf3b"]
 
-[ext_resource type="Script" uid="uid://du4n8pknxq6or" path="res://crate.gd" id="1_nlg73"]
-[ext_resource type="Script" uid="uid://43shwlm27j3p" path="res://mainfactory.gd" id="1_ti5kp"]
-[ext_resource type="Script" uid="uid://bj0vx67n0um06" path="res://sell.gd" id="2_modlo"]
-[ext_resource type="Texture2D" uid="uid://csi5oe3ssh2tc" path="res://crate.webp" id="2_ti5kp"]
-[ext_resource type="PackedScene" uid="uid://buikbw5jqmgih" path="res://hud.tscn" id="4_4xlt6"]
-[ext_resource type="Script" uid="uid://dihlqq3x48wyd" path="res://conveyor.gd" id="4_modlo"]
-[ext_resource type="Script" uid="uid://cg847ee73mhwf" path="res://upgrade.gd" id="5_cg275"]
-[ext_resource type="Script" uid="uid://cdu5svjx0d8dt" path="res://hud.gd" id="7_t0afi"]
+[ext_resource type="Script" uid="uid://du4n8pknxq6or" path="res://scripts/mainfactory/crate.gd" id="1_nlg73"]
+[ext_resource type="Script" uid="uid://43shwlm27j3p" path="res://scripts/mainfactory/mainfactory.gd" id="1_ti5kp"]
+[ext_resource type="Script" uid="uid://bj0vx67n0um06" path="res://scripts/mainfactory/sell.gd" id="2_modlo"]
+[ext_resource type="Texture2D" uid="uid://csi5oe3ssh2tc" path="res://images/items/crate.webp" id="2_ti5kp"]
+[ext_resource type="PackedScene" uid="uid://buikbw5jqmgih" path="res://scenes/hud.tscn" id="4_4xlt6"]
+[ext_resource type="Script" uid="uid://dihlqq3x48wyd" path="res://scripts/mainfactory/conveyor.gd" id="4_modlo"]
+[ext_resource type="Script" uid="uid://cg847ee73mhwf" path="res://scripts/mainfactory/upgrade.gd" id="5_cg275"]
+[ext_resource type="Script" uid="uid://cdu5svjx0d8dt" path="res://scripts/hud/hud.gd" id="7_t0afi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nmbfl"]
 size = Vector2(287, 289)
