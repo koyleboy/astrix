@@ -2,6 +2,8 @@
 
 [ext_resource type="Shader" uid="uid://dvy08aii2efgb" path="res://blur.gdshader" id="1_37p78"]
 [ext_resource type="Script" uid="uid://cqx1jyyieuwy4" path="res://bank.gd" id="2_8sq4i"]
+[ext_resource type="Texture2D" uid="uid://csi5oe3ssh2tc" path="res://crate.webp" id="2_640wx"]
+[ext_resource type="Script" uid="uid://dlhjyd73r7apf" path="res://shop.gd" id="2_a2258"]
 [ext_resource type="Script" uid="uid://c2fehhhxsra5i" path="res://loan.gd" id="3_640wx"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l4wpc"]
@@ -137,7 +139,7 @@ offset_left = 176.0
 offset_top = -600.0
 offset_right = 976.0
 offset_bottom = -100.0
-current_tab = 2
+current_tab = 1
 
 [node name="home" type="Control" parent="tablet" unique_id=1278540199]
 visible = false
@@ -145,11 +147,216 @@ layout_mode = 2
 metadata/_tab_index = 0
 
 [node name="shop" type="Control" parent="tablet" unique_id=1533800428]
-visible = false
 layout_mode = 2
+script = ExtResource("2_a2258")
 metadata/_tab_index = 1
 
+[node name="items" type="ScrollContainer" parent="tablet/shop" unique_id=56246237]
+layout_mode = 0
+offset_right = 500.0
+offset_bottom = 469.0
+
+[node name="container" type="GridContainer" parent="tablet/shop/items" unique_id=742464475]
+custom_minimum_size = Vector2(500, 469)
+layout_mode = 2
+columns = 4
+
+[node name="asset" type="Panel" parent="tablet/shop/items/container" unique_id=1038910266]
+visible = false
+custom_minimum_size = Vector2(121, 121)
+layout_mode = 2
+
+[node name="label" type="Label" parent="tablet/shop/items/container/asset" unique_id=1092777272]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -60.5
+offset_right = 60.5
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "box"
+horizontal_alignment = 1
+
+[node name="icon" type="TextureRect" parent="tablet/shop/items/container/asset" unique_id=550698509]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.831528
+offset_top = -28.831528
+offset_right = 28.831528
+offset_bottom = 28.831528
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_640wx")
+expand_mode = 1
+
+[node name="add" type="Button" parent="tablet/shop/items/container/asset" unique_id=1756414065]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -46.5
+offset_top = -31.0
+offset_right = 46.5
+grow_horizontal = 2
+grow_vertical = 0
+text = "add to cart"
+
+[node name="cart" type="PanelContainer" parent="tablet/shop" unique_id=322260327]
+layout_mode = 0
+offset_left = 500.0
+offset_right = 800.0
+offset_bottom = 469.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_bkp3o")
+
+[node name="Control" type="Control" parent="tablet/shop/cart" unique_id=309634687]
+layout_mode = 2
+
+[node name="title" type="Label" parent="tablet/shop/cart/Control" unique_id=432927371]
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_right = 149.99998
+offset_bottom = 32.642395
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 20
+text = "your cart"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="VSeparator" type="VSeparator" parent="tablet/shop/cart/Control" unique_id=1687489522]
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 469.0
+
+[node name="receipt" type="Panel" parent="tablet/shop/cart/Control" unique_id=1430453921]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 8.997803
+offset_top = -187.34647
+offset_right = -8.99823
+offset_bottom = 187.65353
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="list" type="ScrollContainer" parent="tablet/shop/cart/Control/receipt" unique_id=283156292]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = -0.0004272461
+offset_bottom = 270.0
+grow_horizontal = 2
+
+[node name="container" type="VBoxContainer" parent="tablet/shop/cart/Control/receipt/list" unique_id=786085845]
+custom_minimum_size = Vector2(282, 270)
+layout_mode = 2
+
+[node name="asset" type="Panel" parent="tablet/shop/cart/Control/receipt/list/container" unique_id=1185033117]
+visible = false
+custom_minimum_size = Vector2(280, 50)
+layout_mode = 2
+
+[node name="label" type="Label" parent="tablet/shop/cart/Control/receipt/list/container/asset" unique_id=1518196019]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -86.0
+offset_right = 139.0
+offset_bottom = 25.0
+grow_horizontal = 2
+text = "box"
+
+[node name="total" type="Label" parent="tablet/shop/cart/Control/receipt/list/container/asset" unique_id=854442039]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 9.0
+offset_top = 25.0
+offset_right = 139.0
+offset_bottom = 50.0
+grow_horizontal = 2
+text = "total: $100"
+horizontal_alignment = 2
+
+[node name="icon" type="TextureRect" parent="tablet/shop/cart/Control/receipt/list/container/asset" unique_id=980702826]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -141.0
+offset_top = -25.0
+offset_right = -91.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_640wx")
+expand_mode = 1
+
+[node name="amount" type="LineEdit" parent="tablet/shop/cart/Control/receipt/list/container/asset" unique_id=475736464]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 25.0
+offset_right = 150.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 12
+placeholder_text = "amount"
+flat = true
+
+[node name="total" type="RichTextLabel" parent="tablet/shop/cart/Control/receipt" unique_id=540347818]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -104.69293
+offset_right = -0.0004272461
+offset_bottom = -69.69293
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="balance" type="RichTextLabel" parent="tablet/shop/cart/Control/receipt" unique_id=786309988]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -69.69293
+offset_right = -0.0004272461
+offset_bottom = -34.692932
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="order" type="Button" parent="tablet/shop/cart/Control/receipt" unique_id=1012835774]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 91.99539
+offset_top = -35.0
+offset_right = -91.99539
+grow_horizontal = 2
+grow_vertical = 0
+text = "place order"
+
 [node name="bank" type="Control" parent="tablet" unique_id=347300318]
+visible = false
 layout_mode = 2
 script = ExtResource("2_8sq4i")
 metadata/_tab_index = 2

@@ -1,6 +1,7 @@
 extends Panel
 
 @onready var mainfactory: Node2D = $"/root/mainfactory"
+@onready var bank: Control = $"../../.."
 
 var amount: int = 0
 @onready var due: Timer = $Timer
@@ -22,6 +23,7 @@ func format_time(seconds) -> String:
 
 func on_timeout():
 	mainfactory.money -= amount * 2
+	
 	queue_free()
 
 func on_pay():
