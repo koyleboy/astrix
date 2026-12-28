@@ -21,7 +21,7 @@ func close_tablet():
 func _ready():
 	tablet.position = Vector2(176, -600)
 	blur.visible = true
-	mainfactory.money_change.connect(on_money_change)
+	Global.money_change.connect(on_money_change)
 	open_button.button_down.connect(open_tablet)
 
 func _process(_float):

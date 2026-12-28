@@ -1,6 +1,5 @@
 extends Panel
 
-@onready var mainfactory: Node2D = $"/root/mainfactory"
 @onready var bank: Control = $"../../.."
 
 var amount: int = 0
@@ -22,12 +21,12 @@ func format_time(seconds) -> String:
 	return string
 
 func on_timeout():
-	mainfactory.money -= amount * 2
+	Global.money -= amount * 2
 	
 	queue_free()
 
 func on_pay():
-	mainfactory.money -= amount
+	Global.money -= amount
 	queue_free()
 
 func _ready():
@@ -38,4 +37,4 @@ func _ready():
 
 func _process(_float):
 	time_left.text = "due in %s" % format_time(due.time_left)
-	pay.disabled = mainfactory.money < amount
+	pay.disabled = Global.money < amount

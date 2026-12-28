@@ -1,7 +1,5 @@
 extends Control
 
-@onready var mainfactory: Node2D = $"/root/mainfactory"
-
 @onready var ask_panel: Control = $"ask for money/Control"
 @onready var input: LineEdit = ask_panel.get_node("input")
 @onready var ask: Button = ask_panel.get_node("ask")
@@ -22,7 +20,7 @@ func create_loan(amt):
 	var clone = loans_asset.duplicate()
 	clone.visible = true
 	clone.amount = amt
-	mainfactory.money += amt
+	Global.money += amt
 	clone.get_node("Timer").wait_time = 30 * 60
 	clone.process_mode = Node.PROCESS_MODE_INHERIT
 	loans_list.add_child(clone)
@@ -49,12 +47,15 @@ func on_ask():
 		create_loan(amt)
 		input.text = ""
 
-func on_text_change():
-	if input.text.is_valid_int():
-		old_text = input.text
+func on_text_change(text):
+	if text.is_valid_int() or text == "":
+		var amt = int(input.text)
+		if amt > max_amt: amt = max_amt
+		input.text = "%d" % amt
+		old_text = text
 	else:
 		input.text = old_text
-		input.caret_column = input.text.length()
+	input.caret_column = input.text.length()
 
 func _input(event: InputEvent):
 	if input.has_focus() and event is InputEventMouseButton and not input.get_global_rect().has_point(event.position):

@@ -1,7 +1,7 @@
 extends Area2D
 
 func on_body_enter(body):
-	if body.is_in_group("crate"):
+	if body.is_in_group("item"):
 		body.sell()
 
 func _ready():

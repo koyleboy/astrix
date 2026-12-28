@@ -1,13 +1,17 @@
 [gd_scene format=3 uid="uid://bubdpkp67cf3b"]
 
-[ext_resource type="Script" uid="uid://du4n8pknxq6or" path="res://scripts/mainfactory/crate.gd" id="1_nlg73"]
-[ext_resource type="Script" uid="uid://43shwlm27j3p" path="res://scripts/mainfactory/mainfactory.gd" id="1_ti5kp"]
-[ext_resource type="Script" uid="uid://bj0vx67n0um06" path="res://scripts/mainfactory/sell.gd" id="2_modlo"]
-[ext_resource type="Texture2D" uid="uid://csi5oe3ssh2tc" path="res://images/items/crate.webp" id="2_ti5kp"]
-[ext_resource type="PackedScene" uid="uid://buikbw5jqmgih" path="res://scenes/hud.tscn" id="4_4xlt6"]
-[ext_resource type="Script" uid="uid://dihlqq3x48wyd" path="res://scripts/mainfactory/conveyor.gd" id="4_modlo"]
-[ext_resource type="Script" uid="uid://cg847ee73mhwf" path="res://scripts/mainfactory/upgrade.gd" id="5_cg275"]
-[ext_resource type="Script" uid="uid://cdu5svjx0d8dt" path="res://scripts/hud/hud.gd" id="7_t0afi"]
+[ext_resource type="Script" uid="uid://43shwlm27j3p" path="res://scripts/mainfactory/mainfactory.gd" id="1_20hda"]
+[ext_resource type="Script" uid="uid://bj0vx67n0um06" path="res://scripts/mainfactory/sell.gd" id="2_ipdnr"]
+[ext_resource type="Texture2D" uid="uid://d0kuxkaik2tcv" path="res://images/factory/truck.webp" id="3_jjnxg"]
+[ext_resource type="Script" uid="uid://dihlqq3x48wyd" path="res://scripts/mainfactory/conveyor.gd" id="4_rp6g8"]
+[ext_resource type="Texture2D" uid="uid://bp20vuarh65aj" path="res://images/factory/conveyor.webp" id="5_v0w7j"]
+[ext_resource type="Script" uid="uid://cg847ee73mhwf" path="res://scripts/mainfactory/upgrade.gd" id="6_jnpu0"]
+[ext_resource type="Texture2D" uid="uid://cafsywmp1p5r2" path="res://images/factory/machine.webp" id="7_m4srj"]
+[ext_resource type="Texture2D" uid="uid://cfjtf0o76excq" path="res://images/factory/factory.webp" id="8_gxwg1"]
+[ext_resource type="Script" uid="uid://du4n8pknxq6or" path="res://scripts/mainfactory/crate.gd" id="9_rsnb4"]
+[ext_resource type="Texture2D" uid="uid://csi5oe3ssh2tc" path="res://images/items/crate.webp" id="10_pr15b"]
+[ext_resource type="PackedScene" uid="uid://buikbw5jqmgih" path="res://scenes/hud.tscn" id="11_wh4vw"]
+[ext_resource type="Script" uid="uid://cdu5svjx0d8dt" path="res://scripts/hud/hud.gd" id="12_fa6uf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nmbfl"]
 size = Vector2(287, 289)
@@ -15,14 +19,8 @@ size = Vector2(287, 289)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_12od0"]
 size = Vector2(740, 68)
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pkpv6"]
-load_path = "res://.godot/imported/crate.webp-59eceee281e0cc30dbadc5cec63f7698.ctex"
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t0afi"]
 size = Vector2(46, 136)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cg275"]
-load_path = "res://.godot/imported/crate.webp-59eceee281e0cc30dbadc5cec63f7698.ctex"
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bkp3o"]
 distance = 40.0
@@ -34,56 +32,50 @@ bounce = 0.03
 size = Vector2(80, 80)
 
 [node name="mainfactory" type="Node2D" unique_id=511580764]
-script = ExtResource("1_ti5kp")
+script = ExtResource("1_20hda")
 
-[node name="Timer" type="Timer" parent="." unique_id=115311345]
-autostart = true
-
-[node name="crates" type="Node2D" parent="." unique_id=1311700589]
+[node name="items" type="Node2D" parent="." unique_id=1311700589]
 
 [node name="sell" type="Area2D" parent="." unique_id=180764555]
 position = Vector2(1038, 466)
-script = ExtResource("2_modlo")
+script = ExtResource("2_ipdnr")
 
 [node name="hitbox" type="CollisionShape2D" parent="sell" unique_id=806886791]
 position = Vector2(56.5, 55.5)
 shape = SubResource("RectangleShape2D_nmbfl")
 
 [node name="sprite" type="Sprite2D" parent="sell" unique_id=1696190211]
-modulate = Color(0, 1, 0, 1)
-texture = ExtResource("2_ti5kp")
+texture = ExtResource("3_jjnxg")
 region_enabled = true
 region_rect = Rect2(0, 0, 400, 400)
 
 [node name="conveyor" type="StaticBody2D" parent="." unique_id=1243314928 groups=["conveyor"]]
-position = Vector2(440, 457)
+position = Vector2(440, 436)
 constant_linear_velocity = Vector2(1000, 0)
-script = ExtResource("4_modlo")
+script = ExtResource("4_rp6g8")
 
 [node name="hitbox" type="CollisionShape2D" parent="conveyor" unique_id=1568116077]
 shape = SubResource("RectangleShape2D_12od0")
 
 [node name="sprite" type="Sprite2D" parent="conveyor" unique_id=1546301755]
-modulate = Color(0.28485027, 0.28485027, 0.28485027, 1)
 texture_repeat = 2
 scale = Vector2(1.48, 0.16000247)
-texture = SubResource("CompressedTexture2D_pkpv6")
+texture = ExtResource("5_v0w7j")
 region_enabled = true
 region_rect = Rect2(0, 0, 500, 400)
 
 [node name="upgrade" type="Area2D" parent="." unique_id=809266621]
 position = Vector2(591, 437)
-script = ExtResource("5_cg275")
+script = ExtResource("6_jnpu0")
 
 [node name="hitbox" type="CollisionShape2D" parent="upgrade" unique_id=1642088230]
 position = Vector2(16, -74)
 shape = SubResource("RectangleShape2D_t0afi")
 
 [node name="sprite" type="Sprite2D" parent="upgrade" unique_id=1679486524]
-modulate = Color(0.9189378, 0.8407681, 0, 1)
-texture = SubResource("CompressedTexture2D_cg275")
+texture = ExtResource("7_m4srj")
 region_enabled = true
-region_rect = Rect2(200, 0, 200, 400)
+region_rect = Rect2(100, 0, 200, 400)
 
 [node name="ground" type="StaticBody2D" parent="." unique_id=747788838]
 position = Vector2(575, 621)
@@ -94,9 +86,9 @@ shape = SubResource("WorldBoundaryShape2D_bkp3o")
 [node name="sprite" type="Sprite2D" parent="ground" unique_id=911792060]
 modulate = Color(0.28485027, 0.28485027, 0.28485027, 1)
 scale = Vector2(2.6466224, 0.19387041)
-texture = ExtResource("2_ti5kp")
+texture = ExtResource("8_gxwg1")
 
-[node name="crate" type="RigidBody2D" parent="." unique_id=563738816 groups=["crate"]]
+[node name="item" type="RigidBody2D" parent="." unique_id=563738816 groups=["item"]]
 process_mode = 4
 visible = false
 position = Vector2(238, 156)
@@ -105,16 +97,17 @@ physics_material_override = SubResource("PhysicsMaterial_nlg73")
 can_sleep = false
 max_contacts_reported = 4
 angular_damp = 10.0
-script = ExtResource("1_nlg73")
+script = ExtResource("9_rsnb4")
+metadata/item = "crate"
 
-[node name="hitbox" type="CollisionShape2D" parent="crate" unique_id=255221483]
+[node name="hitbox" type="CollisionShape2D" parent="item" unique_id=255221483]
 shape = SubResource("RectangleShape2D_bkp3o")
 
-[node name="sprite" type="Sprite2D" parent="crate" unique_id=1869315238]
+[node name="sprite" type="Sprite2D" parent="item" unique_id=1869315238]
 scale = Vector2(0.2, 0.2)
-texture = ExtResource("2_ti5kp")
+texture = ExtResource("10_pr15b")
 region_enabled = true
-region_rect = Rect2(30, 0, 400, 400)
+region_rect = Rect2(0, 0, 400, 400)
 
 [node name="rope" type="Line2D" parent="." unique_id=1353023524]
 points = PackedVector2Array(0, 0, 0, 0)
@@ -123,6 +116,6 @@ joint_mode = 2
 begin_cap_mode = 2
 end_cap_mode = 2
 
-[node name="HUD" parent="." unique_id=1533107914 instance=ExtResource("4_4xlt6")]
+[node name="HUD" parent="." unique_id=1533107914 instance=ExtResource("11_wh4vw")]
 top_level = true
-script = ExtResource("7_t0afi")
+script = ExtResource("12_fa6uf")

@@ -1,26 +1,32 @@
 extends Node2D
 
-@export var money: int = 0:
-	set(value):
-		if money != value:
-			money = value
-			money_change.emit(value)
-@onready var crate = $crate
-@onready var crateHolder = $crates
-@onready var timer = $Timer
+@onready var itemNode = $item
+@onready var itemsNode = $items
 
-signal money_change
-
-func spawn_crate():
-	var clone = crate.duplicate()
-	crateHolder.add_child(clone)
+func spawn_item(item: String = "crate", at: Vector2 = Vector2(238, 156)) -> RigidBody2D:
+	var clone = itemNode.duplicate()
 	clone.visible = true
-	clone.process_mode = Node.PROCESS_MODE_INHERIT 
 	clone.apply_central_impulse(Vector2(randf_range(-100, 200), randf_range(-200, -500)))
-	clone.sell_event.connect(onsell)
+	clone.global_position = at
+	
+	clone.process_mode = Node.PROCESS_MODE_INHERIT
+	itemsNode.add_child(clone)
+	
+	clone.item = item
+	return clone
 
-func onsell(amt):
-	money += amt
+func unpack_crate(crate: RigidBody2D):
+	var items = crate.items
+	for item in items:
+		for i in items[item]:
+			spawn_item(item, crate.global_position)
+	crate.queue_free()
 
-func _ready():
-	timer.timeout.connect(spawn_crate)
+func spawn_crate(items: Dictionary) -> RigidBody2D:
+	var c = spawn_item("crate")
+	c.items = items
+	c.input_event.connect(func(_viewport: Viewport, event: InputEvent, _shape_idx: int):
+		if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT): return
+		unpack_crate(c)
+)
+	return c

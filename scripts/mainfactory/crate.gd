@@ -3,18 +3,16 @@ extends RigidBody2D
 var selected: bool = false
 var force: Vector2 = Vector2(1500.0, 2200.0)
 var pivot: Vector2 = Vector2()
-@export var level: int = 1
-@export var base_value: int = 1
 
 @onready var rope = $"/root/mainfactory/rope"
+@onready var item = "crate":
+	set(i):
+		if item != i:
+			item_changed.emit(i)
+		item = i
+var items = {}
 
-signal sell_event
-
-const level_colors = [
-	Color(0, 0, 0),
-	Color(1, 1, 1),
-	Color(1.0, 1.0, 0.5)
-]
+signal item_changed
 
 func on_tree_exit():
 	if selected:
@@ -24,13 +22,8 @@ func hadproduct(a: Vector2, b: Vector2) -> Vector2:
 	return Vector2(a.x * b.x, a.y * b.y)
 
 func sell():
-	sell_event.emit(base_value * level)
+	Global.money += Global.prices[item] if Global.prices.has(item) else 1
 	queue_free()
-
-func upgrade(to):
-	if level < to:
-		level = to
-		$sprite.modulate = level_colors[level]
 
 func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int):
 	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT): return
@@ -51,5 +44,10 @@ func _physics_process(_delta):
 	if global_position.y > 1000:
 		queue_free()
 
+func on_item_changed(i):
+	$sprite.texture = load("res://images/items/%s.webp" % i)
+
 func _ready():
+	$sprite.texture = load("res://images/items/%s.webp" % item)
 	tree_exiting.connect(on_tree_exit)
+	item_changed.connect(on_item_changed)
