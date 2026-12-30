@@ -18,6 +18,10 @@ func close_tablet():
 	if tablet.position.y == 74:
 		animation.current_animation = &"close_tablet"
 
+func _input(event: InputEvent):
+	if event is InputEventMouseButton and not tablet.get_global_rect().has_point(event.position):
+		close_tablet()
+
 func _ready():
 	tablet.position = Vector2(176, -600)
 	blur.visible = true

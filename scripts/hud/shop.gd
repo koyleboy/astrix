@@ -31,7 +31,7 @@ func calculate_balance(money: int = Global.money):
 func calculate_total():
 	total = 0
 	for item in cart_list:
-		total += Global.prices[item] * cart_list[item]
+		total += Global.for_sale[item] * cart_list[item]
 	var check = total > 0
 	total_text.visible = check
 	balance_text.visible = check
@@ -43,8 +43,9 @@ func calculate_total():
 func add_to_catalog(item: String) -> Panel:
 	var clone = catalog_asset.duplicate()
 	clone.visible = true
-	clone.get_node("label").text = "%s: %d" % [item, Global.prices[item]]
-	clone.get_node("icon").texture = load("res://images/items/%s.webp" % item)
+	clone.get_node("label").text = "%s: %d" % [item, Global.for_sale[item]]
+	if ResourceLoader.exists("res://images/items/%s.webp" % item):
+		clone.get_node("icon").texture = load("res://images/items/%s.webp" % item)
 	
 	clone.get_node("add").button_down.connect(func():
 		add_to_receipt(item)
@@ -61,21 +62,22 @@ func add_to_receipt(item: String) -> Panel:
 	var clone = receipt_asset.duplicate()
 	clone.visible = true
 	clone.get_node("label").text = item
-	clone.get_node("icon").texture = load("res://images/items/%s.webp" % item)
+	if ResourceLoader.exists("res://images/items/%s.webp" % item):
+		clone.get_node("icon").texture = load("res://images/items/%s.webp" % item)
 	
 	var amount: LineEdit = clone.get_node("amount")
 	amount.text = "1"
 	amount.set_meta(&"old_text", "")
 	
 	var tt: Label = clone.get_node("total")
-	tt.text = "total: %s" % (int(amount.text) * Global.prices[item])
+	tt.text = "total: %s" % (int(amount.text) * Global.for_sale[item])
 	
 	amount.text_changed.connect(func(text: String):
 		if text.is_valid_int() or text == "":
 			var amt = int(text)
 			if amt > 100: amt = 100
 			cart_list[item] = amt
-			tt.text = "total: %s" % (amt * Global.prices[item])
+			tt.text = "total: %s" % (amt * Global.for_sale[item])
 			amount.set_meta(&"old_text", text)
 			amount.text = "%d" % amt
 			calculate_total()
@@ -121,5 +123,5 @@ func _ready():
 	Global.money_change.connect(calculate_balance)
 	order_button.button_down.connect(order)
 	calculate_total()
-	for item in Global.prices:
+	for item in Global.for_sale:
 		add_to_catalog(item)

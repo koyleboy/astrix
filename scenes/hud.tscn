@@ -2,9 +2,9 @@
 
 [ext_resource type="Shader" uid="uid://dvy08aii2efgb" path="res://shaders/blur.gdshader" id="1_37p78"]
 [ext_resource type="Script" uid="uid://cqx1jyyieuwy4" path="res://scripts/hud/bank.gd" id="2_8sq4i"]
-[ext_resource type="Texture2D" uid="uid://csi5oe3ssh2tc" path="res://images/items/crate.webp" id="2_640wx"]
 [ext_resource type="Script" uid="uid://dlhjyd73r7apf" path="res://scripts/hud/shop.gd" id="2_a2258"]
 [ext_resource type="Script" uid="uid://c2fehhhxsra5i" path="res://scripts/hud/loan.gd" id="3_640wx"]
+[ext_resource type="Texture2D" uid="uid://5macmlx1b7r6" path="res://images/missing.webp" id="3_uo2fv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l4wpc"]
 shader = ExtResource("1_37p78")
@@ -192,7 +192,7 @@ offset_right = 28.831528
 offset_bottom = 28.831528
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_640wx")
+texture = ExtResource("3_uo2fv")
 expand_mode = 1
 
 [node name="add" type="Button" parent="tablet/shop/items/container/asset" unique_id=1756414065]
@@ -307,7 +307,7 @@ offset_right = -91.0
 offset_bottom = 25.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_640wx")
+texture = ExtResource("3_uo2fv")
 expand_mode = 1
 
 [node name="amount" type="LineEdit" parent="tablet/shop/cart/Control/receipt/list/container/asset" unique_id=475736464]

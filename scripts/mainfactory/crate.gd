@@ -4,13 +4,13 @@ var selected: bool = false
 var force: Vector2 = Vector2(1500.0, 2200.0)
 var pivot: Vector2 = Vector2()
 
-@onready var rope = $"/root/mainfactory/rope"
+@onready var rope = $"rope"
 @onready var item = "crate":
 	set(i):
 		if item != i:
 			item_changed.emit(i)
 		item = i
-var items = {}
+@export var items = {}
 
 signal item_changed
 
@@ -22,12 +22,16 @@ func hadproduct(a: Vector2, b: Vector2) -> Vector2:
 	return Vector2(a.x * b.x, a.y * b.y)
 
 func sell():
-	Global.money += Global.prices[item] if Global.prices.has(item) else 1
+	if items.size() > 0:
+		for i in items:
+			Global.money += (Global.prices[i] if Global.prices.has(i) else 1) * items[i]
+	else:
+		Global.money += Global.prices[item] if Global.prices.has(item) else 1
 	queue_free()
 
 func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int):
-	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT): return
-	selected = event.is_pressed()
+	if not (event is InputEventMouseButton and (event.button_index == MOUSE_BUTTON_LEFT or event.button_index == MOUSE_BUTTON_RIGHT) and event.is_pressed()): return
+	selected = true
 	pivot = get_global_mouse_position() - global_position
 	
 func _input(event: InputEvent):
@@ -45,9 +49,11 @@ func _physics_process(_delta):
 		queue_free()
 
 func on_item_changed(i):
-	$sprite.texture = load("res://images/items/%s.webp" % i)
+	if ResourceLoader.exists("res://images/items/%s.webp" % i):
+		$sprite.texture = load("res://images/items/%s.webp" % i)
 
 func _ready():
-	$sprite.texture = load("res://images/items/%s.webp" % item)
+	if ResourceLoader.exists("res://images/items/%s.webp" % item):
+		$sprite.texture = load("res://images/items/%s.webp" % item)
 	tree_exiting.connect(on_tree_exit)
 	item_changed.connect(on_item_changed)

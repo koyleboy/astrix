@@ -3,7 +3,9 @@ extends Node2D
 @onready var itemNode = $item
 @onready var itemsNode = $items
 
-func spawn_item(item: String = "crate", at: Vector2 = Vector2(238, 156)) -> RigidBody2D:
+var params := PhysicsPointQueryParameters2D.new()
+
+func spawn_item(item: String = "crate", at: Vector2 = Vector2(-1789, 363)) -> RigidBody2D:
 	var clone = itemNode.duplicate()
 	clone.visible = true
 	clone.apply_central_impulse(Vector2(randf_range(-100, 200), randf_range(-200, -500)))
@@ -24,9 +26,14 @@ func unpack_crate(crate: RigidBody2D):
 
 func spawn_crate(items: Dictionary) -> RigidBody2D:
 	var c = spawn_item("crate")
-	c.items = items
-	c.input_event.connect(func(_viewport: Viewport, event: InputEvent, _shape_idx: int):
-		if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT): return
-		unpack_crate(c)
-)
+	c.items = items.duplicate()
 	return c
+
+func _process(_delta):
+	params.position = get_global_mouse_position()
+	var results = get_world_2d().direct_space_state.intersect_point(params)
+	for result in results:
+		var collider = result.collider
+		if collider.is_in_group("item") and collider.item == "crate" and Input.is_action_just_pressed("open crate"):
+			unpack_crate(collider)
+			
