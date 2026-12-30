@@ -30,11 +30,16 @@ func sell():
 	queue_free()
 
 func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int):
-	if not (event is InputEventMouseButton and (event.button_index == MOUSE_BUTTON_LEFT or event.button_index == MOUSE_BUTTON_RIGHT) and event.is_pressed()): return
+	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed()): return
 	selected = true
 	pivot = get_global_mouse_position() - global_position
 	
 func _input(event: InputEvent):
+	if Input.is_action_pressed("multi select items"):
+		return
+	elif not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		selected = false
+		rope.visible = false
 	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.is_pressed()): return
 	selected = false
 	rope.visible = false

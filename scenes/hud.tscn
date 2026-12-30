@@ -532,3 +532,8 @@ metadata/_tab_index = 5
 [node name="tablet animation" type="AnimationPlayer" parent="." unique_id=1417880738]
 libraries/ = SubResource("AnimationLibrary_64ctp")
 speed_scale = 2.0
+
+[node name="hover" type="PanelContainer" parent="." unique_id=1529762464]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_right = 100.0

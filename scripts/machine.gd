@@ -1,0 +1,85 @@
+extends AnimatableBody2D
+
+@onready var mainfactory: Node2D = $"/root/mainfactory"
+@onready var input: Area2D = $input
+@onready var output: Area2D = $output
+@onready var timer: Timer = $Timer
+
+var machine: String = "burner"
+var wattage: float = 0
+var percent: float = 0
+var inventory = {
+	input = {},
+	output = {}
+}
+var current_recipe
+
+var recipes = Global.recipes[machine]
+var max_input_slots = Global.machines[machine].max_slots
+var speed = Global.machines[machine].speed
+
+func on_input(body):
+	if not body.is_in_group("item"): return
+	if inventory.input.size() > max_input_slots and not inventory.input.has(body.item): return
+	if inventory.input.has(body.item): 
+		inventory.input[body.item] += 1 
+		body.queue_free()
+		return
+	var valid = false
+	for recipe in recipes:
+		var valid_r = true
+		for item in inventory.input:
+			if not recipe.recipe.has(item):
+				valid_r = false
+		if not valid_r: continue
+		if recipe.recipe.has(body.item): 
+			valid = true
+	if valid:
+		inventory.input[body.item] = 1
+		body.queue_free()
+
+func on_timeout():
+	if inventory.output.size() == 0: return
+	var item = inventory.output.keys()[randi_range(0, inventory.output.keys().size() - 1)]
+	mainfactory.spawn_item(item, output.global_position + Vector2(20, 0), Vector2(0, 0))
+	inventory.output[item] -= 1
+	if inventory.output[item] <= 0:
+		inventory.output.erase(item)
+
+func check_recipe():
+	for recipe in recipes:
+		for item in inventory.input:
+			if not recipe.recipe.has(item):
+				return null
+			elif not inventory.input[item] >= recipe.recipe[item]:
+				return null
+			else:
+				return recipe
+
+func recipe_complete():
+	for item in current_recipe.recipe:
+		inventory.input[item] -= current_recipe.recipe[item]
+		if inventory.input[item] <= 0:
+			inventory.input.erase(item)
+	for item in current_recipe.product:
+		if inventory.output.has(item):
+			inventory.output[item] += current_recipe.product[item]
+		else:
+			inventory.output[item] = current_recipe.product[item]
+
+func _process(delta: float):
+	if not current_recipe:
+		percent = 0
+		return
+	percent += delta * (wattage / current_recipe.wattage)
+	if percent >= speed:
+		percent = 0
+		recipe_complete()
+
+func _physics_process(_delta):
+	for body in input.get_overlapping_bodies():
+		on_input(body)
+	current_recipe = check_recipe()
+
+func _ready():
+	timer.timeout.connect(on_timeout)

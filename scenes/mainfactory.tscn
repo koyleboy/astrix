@@ -9,7 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://bp20vuarh65aj" path="res://images/factory/conveyor.webp" id="5_v0w7j"]
 [ext_resource type="Texture2D" uid="uid://cfjtf0o76excq" path="res://images/factory/factory.webp" id="8_gxwg1"]
 [ext_resource type="Script" uid="uid://du4n8pknxq6or" path="res://scripts/mainfactory/crate.gd" id="9_rsnb4"]
+[ext_resource type="Texture2D" uid="uid://cafsywmp1p5r2" path="res://images/factory/machine.webp" id="10_jjnxg"]
+[ext_resource type="Script" uid="uid://e3hng322g7mg" path="res://scripts/machine.gd" id="10_rp6g8"]
 [ext_resource type="Texture2D" uid="uid://5macmlx1b7r6" path="res://images/missing.webp" id="11_jjnxg"]
+[ext_resource type="Texture2D" uid="uid://b3p5ae3dcck63" path="res://images/factory/tunnel.webp" id="11_rp6g8"]
 [ext_resource type="PackedScene" uid="uid://buikbw5jqmgih" path="res://scenes/hud.tscn" id="11_wh4vw"]
 [ext_resource type="Script" uid="uid://cdu5svjx0d8dt" path="res://scripts/hud/hud.gd" id="12_fa6uf"]
 
@@ -19,14 +22,45 @@ distance = 40.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nmbfl"]
 size = Vector2(287, 289)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_12od0"]
-size = Vector2(740, 68)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rp6g8"]
+size = Vector2(740, 80)
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_nlg73"]
 bounce = 0.03
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bkp3o"]
 size = Vector2(80, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12od0"]
+size = Vector2(300, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l4wpc"]
+size = Vector2(200, 400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7olc6"]
+size = Vector2(20, 100)
+
+[sub_resource type="GDScript" id="GDScript_bkp3o"]
+script/source = "extends Line2D
+
+var start: Vector2 = Vector2()
+var end: Vector2 = Vector2()
+
+func _process(_delta):
+	if not Input.is_action_pressed(\"build conveyor\"):
+		visible = false
+		start = get_global_mouse_position()
+		var distance = 50
+		for point in get_tree().get_nodes_in_group(\"snap\"):
+			if get_global_mouse_position().distance_to(point.global_position) < distance:
+				distance = get_global_mouse_position().distance_to(point.global_position)
+				start = point.global_position
+	else:
+		visible = true
+	
+	end = get_global_mouse_position()
+	points = PackedVector2Array([start, end])
+"
 
 [node name="mainfactory" type="Node2D" unique_id=511580764]
 script = ExtResource("1_20hda")
@@ -66,20 +100,20 @@ texture = ExtResource("3_jjnxg")
 region_enabled = true
 region_rect = Rect2(0, 0, 400, 400)
 
-[node name="conveyor" type="StaticBody2D" parent="." unique_id=1243314928 groups=["conveyor"]]
-position = Vector2(669.99976, 487)
+[node name="conveyor" type="StaticBody2D" parent="." unique_id=1636374621 groups=["conveyor"]]
+position = Vector2(707, 487)
 constant_linear_velocity = Vector2(200, 0)
 script = ExtResource("4_rp6g8")
 
-[node name="hitbox" type="CollisionShape2D" parent="conveyor" unique_id=1568116077]
-shape = SubResource("RectangleShape2D_12od0")
+[node name="hitbox" type="CollisionShape2D" parent="conveyor" unique_id=316360276]
+shape = SubResource("RectangleShape2D_rp6g8")
 
-[node name="sprite" type="Sprite2D" parent="conveyor" unique_id=1546301755]
+[node name="sprite" type="Sprite2D" parent="conveyor" unique_id=848083579]
 texture_repeat = 2
-scale = Vector2(1.48, 0.16000247)
+scale = Vector2(1.48, 0.28)
 texture = ExtResource("5_v0w7j")
 region_enabled = true
-region_rect = Rect2(0, 0, 500, 400)
+region_rect = Rect2(0, 0, 500, 279)
 
 [node name="item" type="RigidBody2D" parent="." unique_id=563738816 groups=["item"]]
 process_mode = 4
@@ -108,6 +142,68 @@ default_color = Color(0.3712978, 0.22645897, 0.1429531, 1)
 joint_mode = 2
 begin_cap_mode = 2
 end_cap_mode = 2
+
+[node name="machine" type="AnimatableBody2D" parent="." unique_id=581056811]
+position = Vector2(188, 447)
+script = ExtResource("10_rp6g8")
+
+[node name="conveyor" type="StaticBody2D" parent="machine" unique_id=1243314928 groups=["conveyor"]]
+position = Vector2(0, 40)
+constant_linear_velocity = Vector2(200, 0)
+script = ExtResource("4_rp6g8")
+
+[node name="hitbox" type="CollisionShape2D" parent="machine/conveyor" unique_id=1568116077]
+shape = SubResource("RectangleShape2D_12od0")
+
+[node name="sprite" type="Sprite2D" parent="machine/conveyor" unique_id=1546301755]
+texture_repeat = 2
+scale = Vector2(0.6, 0.28)
+texture = ExtResource("5_v0w7j")
+region_enabled = true
+region_rect = Rect2(0, 0, 500, 279)
+
+[node name="snapin" type="Node2D" parent="machine/conveyor" unique_id=27941389 groups=["snap"]]
+position = Vector2(-150, 0)
+
+[node name="snapout" type="Node2D" parent="machine/conveyor" unique_id=522723979 groups=["snap"]]
+position = Vector2(150, 0)
+
+[node name="hitbox" type="CollisionShape2D" parent="machine" unique_id=1569570414]
+shape = SubResource("RectangleShape2D_l4wpc")
+
+[node name="sprite" type="Sprite2D" parent="machine" unique_id=186978121]
+scale = Vector2(0.4, 1.45)
+texture = ExtResource("10_jjnxg")
+
+[node name="input" type="Area2D" parent="machine" unique_id=894557597]
+position = Vector2(-100, -50)
+
+[node name="hitbox" type="CollisionShape2D" parent="machine/input" unique_id=342704051]
+shape = SubResource("RectangleShape2D_7olc6")
+
+[node name="sprite" type="Sprite2D" parent="machine/input" unique_id=1214846511]
+texture = ExtResource("11_rp6g8")
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 100)
+
+[node name="output" type="Area2D" parent="machine" unique_id=552309346]
+position = Vector2(100, -50)
+
+[node name="hitbox" type="CollisionShape2D" parent="machine/output" unique_id=99133495]
+shape = SubResource("RectangleShape2D_7olc6")
+
+[node name="sprite" type="Sprite2D" parent="machine/output" unique_id=615432678]
+scale = Vector2(1, 1.0113633)
+texture = ExtResource("11_rp6g8")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 20, 100)
+
+[node name="Timer" type="Timer" parent="machine" unique_id=1988798303]
+autostart = true
+
+[node name="Line2D" type="Line2D" parent="." unique_id=261531790]
+script = SubResource("GDScript_bkp3o")
 
 [node name="camera" type="Camera2D" parent="." unique_id=804862364]
 offset = Vector2(576, 324)

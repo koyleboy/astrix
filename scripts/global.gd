@@ -6,7 +6,6 @@ var prices = {
 	"iron electromagnet" = 150,
 	"steel electromagnet" = 200,
 }
-
 var for_sale = {
 	wood = 1,
 	coal = 3,
@@ -24,7 +23,6 @@ var money: int = 0:
 		if money != value:
 			money = value
 			money_change.emit(value)
-
 signal money_change
 
 const metals = {
@@ -42,6 +40,41 @@ const metals = {
 }
 const molds = ["ingot", "gear"]
 
+const machines = {
+	burner = {
+		speed = 1, #seconds at 100% wattage
+		max_slots = 1
+	},
+	furnace = {
+		speed = 1,
+		max_slots = 2
+	},
+	foundry = {
+		speed = 2,
+		max_slots = 2
+	},
+	pressurizer = {
+		speed = 60,
+		max_slots = 1
+	},
+	press = {
+		speed = 2,
+		max_slots = 1
+	},
+	extruder = {
+		speed = 5,
+		max_slots = 1
+	},
+	magnetizer = {
+		speed = 4,
+		max_slots = 1
+	},
+	assembler = {
+		speed = 5,
+		max_slots = 2
+	}
+}
+
 var recipes = {
 	burner = [
 		{
@@ -52,42 +85,42 @@ var recipes = {
 	],
 	furnace = [
 		{
-			recipe = {"raw tin" = 1, coal = 1, limestone = 1, crucible = 1},
+			recipe = {"raw tin" = 1, coal = 1},
 			wattage = 200,
 			product = {"molten tin" = 1, slag = 1}
 		},
 		{
-			recipe = {"raw zinc" = 1, coal = 1, limestone = 1, crucible = 1},
+			recipe = {"raw zinc" = 1, coal = 1},
 			wattage = 300,
 			product = {"molten zinc" = 1, slag = 1}
 		},
 		{
-			recipe = {"raw aluminum" = 1, coal = 1, limestone = 1, crucible = 1},
+			recipe = {"raw aluminum" = 1, coal = 1},
 			wattage = 350,
 			product = {"molten aluminum" = 1, slag = 1}
 		},
 		{
-			recipe = {"raw copper" = 1, coal = 1, limestone = 1, crucible = 1},
+			recipe = {"raw copper" = 1, coal = 1},
 			wattage = 500,
 			product = {"molten copper" = 1, slag = 1}
 		},
 		{
-			recipe = {"raw iron" = 1, coal = 1, limestone = 1, crucible = 1},
+			recipe = {"raw iron" = 1, coal = 1},
 			wattage = 600,
 			product = {"molten iron" = 1, slag = 1}
 		},
 		{
-			recipe = {"raw titanium" = 1, coal = 1, limestone = 1, crucible = 1},
+			recipe = {"raw titanium" = 1, coal = 1},
 			wattage = 600,
 			product = {"molten titanium" = 1, slag = 1}
 		},
 		{
-			recipe = {"raw tungsten" = 1, coal = 1, limestone = 1, crucible = 1},
+			recipe = {"raw tungsten" = 1, coal = 1},
 			wattage = 1200,
 			product = {"molten tungsten" = 1, slag = 1}
 		},
 		{
-			recipe = {"silica" = 1, coal = 1, limestone = 1, crucible = 1},
+			recipe = {"silica" = 1, coal = 1},
 			wattage = 2000,
 			product = {"silicon" = 1, slag = 1}
 		},
@@ -171,35 +204,35 @@ func _ready():
 			)
 		recipes.press.append(
 			{
-				recipes = {"%s ingot" % metal : 1},
+				recipe = {"%s ingot" % metal : 1},
 				wattage = 500,
 				product = {"%s plate" % metal : 1}
 			}
 		)
 		recipes.press.append(
 			{
-				recipes = {"%s rod" % metal : 1},
+				recipe = {"%s rod" % metal : 1},
 				wattage = 500,
 				product = {"%s nail" % metal : 1}
 			}
 		)
 		recipes.extruder.append(
 			{
-				recipes = {"%s ingot" % metal : 1},
+				recipe = {"%s ingot" % metal : 1},
 				wattage = 500,
 				product = {"%s rod" % metal : 1}
 			}
 		)
 		recipes.extruder.append(
 			{
-				recipes = {"%s rod" % metal : 1},
+				recipe = {"%s rod" % metal : 1},
 				wattage = 500,
 				product = {"%s wire" % metal : 3}
 			}
 		)
 		recipes.assembler.append(
 			{
-				recipes = {"%s nail" % metal : 1, "%s wire" % metal: 1},
+				recipe = {"%s nail" % metal : 1, "%s wire" % metal: 1},
 				wattage = 700,
 				product = {"%s screw" % metal : 1}
 			}
