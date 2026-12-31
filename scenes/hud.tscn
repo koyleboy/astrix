@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dlhjyd73r7apf" path="res://scripts/hud/shop.gd" id="2_a2258"]
 [ext_resource type="Script" uid="uid://c2fehhhxsra5i" path="res://scripts/hud/loan.gd" id="3_640wx"]
 [ext_resource type="Texture2D" uid="uid://5macmlx1b7r6" path="res://images/missing.webp" id="3_uo2fv"]
+[ext_resource type="Script" uid="uid://v217y5k4ig01" path="res://scripts/hud/hover.gd" id="6_047uy"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l4wpc"]
 shader = ExtResource("1_37p78")
@@ -97,6 +98,25 @@ _data = {
 &"open_tablet": SubResource("Animation_37p78")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l4wpc"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bkp3o"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
 [node name="HUD" type="Control" unique_id=1533107914]
 layout_mode = 3
 anchors_preset = 15
@@ -116,13 +136,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
-
-[node name="money" type="Label" parent="." unique_id=358275017]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-theme_override_font_sizes/font_size = 50
-text = "Money: 0"
 
 [node name="open tablet" type="Button" parent="." unique_id=633634504]
 layout_mode = 0
@@ -534,6 +547,77 @@ libraries/ = SubResource("AnimationLibrary_64ctp")
 speed_scale = 2.0
 
 [node name="hover" type="PanelContainer" parent="." unique_id=1529762464]
-custom_minimum_size = Vector2(100, 0)
 layout_mode = 0
-offset_right = 100.0
+offset_left = 576.0
+offset_top = 324.0
+offset_right = 576.0
+offset_bottom = 324.0
+script = ExtResource("6_047uy")
+
+[node name="container" type="VBoxContainer" parent="hover" unique_id=412134305]
+layout_mode = 2
+
+[node name="title" type="Label" parent="hover/container" unique_id=1479856716]
+layout_mode = 2
+text = "crate"
+
+[node name="description" type="Label" parent="hover/container" unique_id=482814584]
+layout_mode = 2
+text = "press [E] to open"
+
+[node name="progress" type="ProgressBar" parent="hover/container" unique_id=790848101]
+visible = false
+custom_minimum_size = Vector2(0, 23)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_l4wpc")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bkp3o")
+max_value = 1.0
+show_percentage = false
+
+[node name="inventory" type="HBoxContainer" parent="hover/container" unique_id=76225973]
+visible = false
+layout_mode = 2
+
+[node name="contains" type="VBoxContainer" parent="hover/container/inventory" unique_id=1862040636]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="label" type="Label" parent="hover/container/inventory/contains" unique_id=1011541126]
+layout_mode = 2
+text = "contains:"
+
+[node name="asset" type="Panel" parent="hover/container/inventory/contains" unique_id=1227451037]
+visible = false
+custom_minimum_size = Vector2(150, 23)
+layout_mode = 2
+
+[node name="icon" type="TextureRect" parent="hover/container/inventory/contains/asset" unique_id=2072448991]
+custom_maximum_size = Vector2(23, 23)
+layout_mode = 0
+offset_left = -6.1035156e-05
+offset_right = 22.999939
+offset_bottom = 23.0
+texture = ExtResource("3_uo2fv")
+
+[node name="label" type="Label" parent="hover/container/inventory/contains/asset" unique_id=609177343]
+layout_mode = 0
+offset_left = 22.999939
+offset_right = 149.99994
+offset_bottom = 23.0
+text = "chess 2x"
+
+[node name="output" type="VBoxContainer" parent="hover/container/inventory" unique_id=852277557]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="label" type="Label" parent="hover/container/inventory/output" unique_id=1937722168]
+layout_mode = 2
+text = "output:"
+
+[node name="money" type="Label" parent="." unique_id=358275017]
+layout_mode = 0
+offset_right = 220.0
+offset_bottom = 69.0
+theme_override_font_sizes/font_size = 50
+text = "Money: 0"

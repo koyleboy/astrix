@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://43shwlm27j3p" path="res://scripts/mainfactory/mainfactory.gd" id="1_20hda"]
 [ext_resource type="Script" uid="uid://bj0vx67n0um06" path="res://scripts/mainfactory/sell.gd" id="2_ipdnr"]
-[ext_resource type="Script" uid="uid://dgwd2js1ubydl" path="res://scripts/camera.gd" id="2_jjnxg"]
+[ext_resource type="Script" uid="uid://dgwd2js1ubydl" path="res://scripts/mainfactory/camera.gd" id="2_jjnxg"]
 [ext_resource type="Texture2D" uid="uid://d0kuxkaik2tcv" path="res://images/factory/truck.webp" id="3_jjnxg"]
 [ext_resource type="Texture2D" uid="uid://cnubhxqnb2k5l" path="res://images/factory/unload.webp" id="3_rp6g8"]
 [ext_resource type="Script" uid="uid://dihlqq3x48wyd" path="res://scripts/mainfactory/conveyor.gd" id="4_rp6g8"]
@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cfjtf0o76excq" path="res://images/factory/factory.webp" id="8_gxwg1"]
 [ext_resource type="Script" uid="uid://du4n8pknxq6or" path="res://scripts/mainfactory/crate.gd" id="9_rsnb4"]
 [ext_resource type="Texture2D" uid="uid://cafsywmp1p5r2" path="res://images/factory/machine.webp" id="10_jjnxg"]
-[ext_resource type="Script" uid="uid://e3hng322g7mg" path="res://scripts/machine.gd" id="10_rp6g8"]
+[ext_resource type="Script" uid="uid://e3hng322g7mg" path="res://scripts/mainfactory/machine.gd" id="10_rp6g8"]
 [ext_resource type="Texture2D" uid="uid://5macmlx1b7r6" path="res://images/missing.webp" id="11_jjnxg"]
 [ext_resource type="Texture2D" uid="uid://b3p5ae3dcck63" path="res://images/factory/tunnel.webp" id="11_rp6g8"]
 [ext_resource type="PackedScene" uid="uid://buikbw5jqmgih" path="res://scenes/hud.tscn" id="11_wh4vw"]
@@ -143,7 +143,7 @@ joint_mode = 2
 begin_cap_mode = 2
 end_cap_mode = 2
 
-[node name="machine" type="AnimatableBody2D" parent="." unique_id=581056811]
+[node name="machine" type="AnimatableBody2D" parent="." unique_id=581056811 groups=["machine"]]
 position = Vector2(188, 447)
 script = ExtResource("10_rp6g8")
 

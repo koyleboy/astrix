@@ -10,9 +10,9 @@ var pivot: Vector2 = Vector2()
 		if item != i:
 			item_changed.emit(i)
 		item = i
-@export var items = {}
-
 signal item_changed
+
+var items = {}
 
 func on_tree_exit():
 	if selected:
@@ -23,8 +23,8 @@ func hadproduct(a: Vector2, b: Vector2) -> Vector2:
 
 func sell():
 	if items.size() > 0:
-		for i in items:
-			Global.money += (Global.prices[i] if Global.prices.has(i) else 1) * items[i]
+		for i in items._data:
+			Global.money += (Global.prices[i] if Global.prices.has(i) else 1) * items.read(i)
 	else:
 		Global.money += Global.prices[item] if Global.prices.has(item) else 1
 	queue_free()

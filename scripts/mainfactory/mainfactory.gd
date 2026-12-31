@@ -5,7 +5,7 @@ extends Node2D
 
 var params := PhysicsPointQueryParameters2D.new()
 
-func spawn_item(item: String = "crate", at: Vector2 = Vector2(-1789, 363), velocity = false) -> RigidBody2D:
+func spawn_item(item: String = "crate", at: Vector2 = Vector2(-1789, 363), velocity = null) -> RigidBody2D:
 	var clone = itemNode.duplicate()
 	clone.visible = true
 	clone.apply_central_impulse(velocity if velocity else Vector2(randf_range(-100, 200), randf_range(-200, -500)))
