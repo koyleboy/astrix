@@ -1,6 +1,7 @@
 extends PanelContainer
 
 @onready var mainfactory = $"/root/mainfactory"
+@onready var build = mainfactory.get_node("build")
 @onready var hud = $".."
 
 @onready var title: Label = $container/title
@@ -12,9 +13,13 @@ extends PanelContainer
 @onready var output: VBoxContainer = inventory.get_node("output")
 
 var params := PhysicsPointQueryParameters2D.new()
-var hovered:
+var hovered: Variant:
 	set(v):
-		if hovered != v:
+		if typeof(hovered) != typeof(v) or hovered != v:
+			if v is String and v == "build conveyor":
+				show_build_conveyor()
+				hovered = v
+				return
 			if is_instance_valid(hovered):
 				on_leave_hover(hovered)
 			hovered = v
@@ -90,6 +95,13 @@ func on_hover(node: Node2D):
 			progress.value = node.percent
 		)
 
+func show_build_conveyor():
+	setup()
+	visible = true
+	title.text = "placing conveyor"
+	description.visible = true
+	description.text = "click to confirm placement"
+
 func _ready():
 	setup()
 
@@ -101,8 +113,23 @@ func _process(_delta):
 	if position.y + size.y > hud.get_viewport_rect().size.y:
 		position -= Vector2(0, size.y)
 	params.position = mainfactory.get_global_mouse_position()
+	
 	var results = get_world_2d().direct_space_state.intersect_point(params)
 	if results.size() == 0:
 		hovered = null
 	for result in results:
 		hovered = result.collider
+	
+	if Input.is_action_pressed("build conveyor") and build.buildable:
+		hovered = "build conveyor"
+	
+	if hovered is String and hovered == "build conveyor":
+		if build.steep:
+			title.text = "too steep"
+			title.modulate = Color(1.0, 0.6, 0.54)
+		elif build.short:
+			title.text = "too short"
+			title.modulate = Color(1.0, 0.6, 0.54)
+		else:
+			title.text = "placing conveyor"
+			title.modulate = Color(1, 1, 1)
