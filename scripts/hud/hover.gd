@@ -33,6 +33,7 @@ func setup():
 	inventory.visible = false
 	output.visible = false
 	visible = false
+	title.modulate = Color(1, 1, 1)
 
 func load_inventory(items: Dictionary, inv: VBoxContainer):
 	for node in inv.get_children():
@@ -94,6 +95,11 @@ func on_hover(node: Node2D):
 		node.percent_changed.connect(func(_v):
 			progress.value = node.percent
 		)
+	elif node.is_in_group("conveyor") and not node.get_parent().is_in_group("machine"):
+		visible = true
+		title.text = "conveyor"
+		description.visible = true
+		description.text = "speed: %.1f \npress DEL to delete" % node.constant_linear_velocity.x
 
 func show_build_conveyor():
 	setup()
@@ -101,6 +107,15 @@ func show_build_conveyor():
 	title.text = "placing conveyor"
 	description.visible = true
 	description.text = "click to confirm placement"
+
+func _input(event: InputEvent):
+	if not (is_instance_valid(hovered) and hovered is Node2D): return
+	if hovered.is_in_group("conveyor") and not hovered.get_parent().is_in_group("machine"):
+		if event is InputEventKey and event.keycode == KEY_DELETE:
+			hovered.queue_free()
+	if hovered.is_in_group("item") and hovered.item == "crate":
+		if event is InputEventKey and event.keycode == KEY_E:
+			mainfactory.unpack_crate(hovered)
 
 func _ready():
 	setup()

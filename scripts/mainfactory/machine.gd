@@ -5,7 +5,7 @@ extends AnimatableBody2D
 @onready var output: Area2D = $output
 @onready var timer: Timer = $Timer
 
-var machine: String = "burner"
+@export var machine: String = "burner"
 var wattage: float = 0:
 	set(v):
 		if wattage != v:
@@ -30,9 +30,9 @@ var current_recipe:
 			recipe_changed.emit(v)
 signal recipe_changed
 
-var recipes = Global.recipes[machine]
-var max_input_slots = Global.machines[machine].max_slots
-var speed = Global.machines[machine].speed
+@onready var recipes = Global.recipes[machine]
+@onready var max_input_slots = Global.machines[machine].max_slots
+@onready var speed = Global.machines[machine].speed
 
 func on_input(body):
 	if not body.is_in_group("item"): return
@@ -67,13 +67,14 @@ func on_timeout():
 
 func check_recipe():
 	for recipe in recipes:
-		for item in inventory.input:
-			if not recipe.recipe.has(item):
-				return null
-			elif not inventory.input[item] >= recipe.recipe[item]:
-				return null
-			else:
+		for item in recipe.recipe:
+			if not inventory.input.has(item):
+				break
+			elif inventory.input[item] < recipe.recipe[item]:
+				break
+			elif recipe.recipe.keys().find(item) == recipe.recipe.size() - 1:
 				return recipe
+	return null
 
 func recipe_complete():
 	for item in current_recipe.recipe:

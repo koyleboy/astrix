@@ -14,14 +14,14 @@ var buildable = true
 
 func calculate_intersection(a: Vector2, b: Vector2, c: Vector2, r: float = 40) -> Vector2:
 	var theta = b.angle_to_point(c)
-	var a2 = a - Vector2(0, r)
-	var b2 = b - r * Vector2(cos(theta + PI/2), sin(theta + PI/2))
-	var c2 = c - r * Vector2(cos(theta + PI/2), sin(theta + PI/2))
+	var a2 = a - sign(theta) * Vector2(0, r)
+	var b2 = b - sign(theta) * r * Vector2(cos(theta + PI/2), sin(theta + PI/2))
+	var c2 = c - sign(theta) * r * Vector2(cos(theta + PI/2), sin(theta + PI/2))
 	var m = (c2.y - b2.y)/(c2.x - b2.x)
 	var i = Vector2((a2.y - b2.y)/m + b2.x, a2.y)
 	return i
 
-func build_single(s: Vector2, e: Vector2, sc: float) -> StaticBody2D:
+func build_single(s: Vector2, e: Vector2, sc: float = 1.0) -> StaticBody2D:
 	var clone = conveyor_asset.duplicate()
 	var length = s.distance_to(e) * sc
 	clone.apply_scale(Vector2(length/100, 1))
@@ -36,11 +36,18 @@ func build_single(s: Vector2, e: Vector2, sc: float) -> StaticBody2D:
 	return clone
 
 func build():
-	var i = 0
 	var p = []
 	for point in points:
 		p.append(Vector2(point.x, abs(point.y - 648)))
 	points = p
+	
+	if points.size() == 2:
+		build_single(points[0], points[1])
+		buildable = false
+		visible = false
+		return
+	
+	var i = 0
 	var intersection = calculate_intersection(p[0], p[1], p[2])
 	var int_dist = intersection.x - p[1].x
 	for point in points:
@@ -48,13 +55,12 @@ func build():
 		var s: Vector2 = point
 		var e: Vector2 = points[i + 1]
 		var sc: float = 1
-		if points.size() > 2:
-			if i == 0:
-				e += Vector2(int_dist, 0)
-			if i == 1:
-				sc = 1 + int_dist * 2/s.distance_to(e)
-			if i == 2:
-				s -= Vector2(int_dist, 0)
+		if i == 0:
+			e += Vector2(int_dist, 0)
+		if i == 1:
+			sc = 1 + int_dist * 2/s.distance_to(e)
+		if i == 2:
+			s -= Vector2(int_dist, 0)
 		build_single(s, e, sc)
 		i += 1
 	buildable = false
@@ -93,7 +99,10 @@ func _process(_delta):
 	midend = Vector2(end.x - 50, end.y)
 	short = midstart.x > midend.x
 	if Input.is_action_pressed("multi select items"):
+		steep = false
 		end = Vector2(end.x, start.y)
+		points = PackedVector2Array([start, end])
+	elif distance < 50:
 		points = PackedVector2Array([start, end])
 	else:
 		steep = abs((midend - midstart).angle()) > PI/4
